@@ -1,0 +1,22 @@
+name: Proxy Test
+
+on:
+  pull_request:
+    branches:
+      - "main"
+    paths:
+      - "proxy/**"
+      - ".github/scripts/test-proxy.sh"
+      - ".github/workflows/proxy-test.yml"
+
+jobs:
+  proxy-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        network: [mainnet, hoodi, gnosis]
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Recreate the services behind the proxy
+        run: .github/scripts/test-proxy.sh ${{ matrix.network }}
